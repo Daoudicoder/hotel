@@ -1,0 +1,1244 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxury Stay - Book Your Stay</title>
+        <link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300..700;1,300..700&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@400;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500&family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300..700;1,300..700&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-color: #c19a6b;
+            --secondary-color: #333;
+            --accent-color: #8b5a2b;
+            --light-color: #f9f9f9;
+            --dark-color: #222;
+            --text-color: #555;
+            --white: #fff;
+            --black: #000;
+            --box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+    font-family: 'El Messiri', sans-serif;
+            color: var(--text-color);
+            background: linear-gradient(135deg, #f9f9f9 0%, #f5f2ed 100%);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Cormorant', serif;
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem;
+        }
+
+        header {
+            background: linear-gradient(to right, var(--primary-color), var(--accent-color));
+            color: var(--white);
+            box-shadow: var(--box-shadow);
+            padding: 1rem 0;
+            margin-bottom: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            color: var(--white);
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            margin-right: 10px;
+        }
+
+        .header-info {
+            display: flex;
+            align-items: center;
+        }
+
+        .header-info i {
+            margin-right: 8px;
+        }
+
+        .language-selector {
+            display: flex;
+            align-items: center;
+            margin-left: 20px;
+        }
+
+        .language-selector select {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 4px;
+            padding: 5px 10px;
+            font-size: 0.9rem;
+        }
+
+        .language-selector select option {
+            color: #333;
+        }
+
+        .main-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .booking-form {
+            flex: 1;
+            min-width: 300px;
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: var(--box-shadow);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .sidebar {
+            flex: 0 0 350px;
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: 15px;
+            box-shadow: var(--box-shadow);
+            height: fit-content;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--secondary-color);
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: var(--transition);
+            background: var(--light-color);
+            font-family: 'El Messiri', sans-serif;
+
+
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--primary-color);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(193, 154, 107, 0.2);
+                font-family: 'El Messiri', sans-serif;
+
+
+        }
+
+        button {
+            background: linear-gradient(to right, var(--primary-color), var(--accent-color));
+            color: var(--white);
+            border: none;
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: var(--transition);
+            margin: 0.5rem 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+                font-family: 'Cormorant', serif;
+        }
+
+        button i {
+            margin-right: 8px;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn-secondary {
+            background: var(--secondary-color);
+        }
+
+        .btn-secondary:hover {
+            background: var(--dark-color);
+        }
+
+        .btn-success {
+            background: #2b8a3e;
+        }
+
+        .btn-success:hover {
+            background: #2f9e44;
+        }
+
+        .btn-disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+
+        .btn-disabled:hover {
+            transform: none;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .verification-section {
+            background: linear-gradient(to right, #f9f9f9, #f5f2ed);
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin: 1.5rem 0;
+            border-left: 4px solid var(--primary-color);
+            box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.03);
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .checkbox-group input {
+            width: auto;
+            margin-right: 10px;
+        }
+
+        .booking-summary {
+            margin-top: 1.5rem;
+        }
+
+        .booking-item {
+            border-bottom: 1px solid #eee;
+            padding: 1rem 0;
+        }
+
+        .booking-status {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-top: 0.5rem;
+        }
+
+        .status-pending {
+            background-color: #fff4e6;
+            color: #e67700;
+        }
+
+        .status-confirmed {
+            background-color: #d3f9d8;
+            color: #2b8a3e;
+        }
+
+        .status-verified {
+            background-color: #d0ebff;
+            color: #1971c2;
+        }
+
+        .message {
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 8px;
+            text-align: center;
+            display: none;
+        }
+
+        .success {
+            background-color: #d3f9d8;
+            color: #2b8a3e;
+            border: 1px solid #b2f2bb;
+        }
+
+        .error {
+            background-color: #ffe3e3;
+            color: #c92a2a;
+            border: 1px solid #ffa8a8;
+        }
+
+        .info {
+            background-color: #d0ebff;
+            color: #1971c2;
+            border: 1px solid #a5d8ff;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background-color: var(--white);
+            padding: 2rem;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: var(--box-shadow);
+            border: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .close {
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-color);
+            transition: var(--transition);
+        }
+
+        .close:hover {
+            color: var(--dark-color);
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 2rem;
+            border-top: 1px solid #eee;
+            background-color: var(--white);
+            box-shadow: 0 -5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .security-badge {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 1rem;
+            color: var(--text-color);
+            font-size: 0.9rem;
+        }
+
+        .security-badge i {
+            color: var(--primary-color);
+            margin-right: 5px;
+        }
+
+        .step-indicator {
+            display: flex;
+            margin-bottom: 2rem;
+            justify-content: space-between;
+            position: relative;
+        }
+
+        .step-indicator::before {
+            content: '';
+            position: absolute;
+            top: 15px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background-color: #eee;
+            z-index: 1;
+        }
+
+        .step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex: 1;
+            position: relative;
+            z-index: 2;
+        }
+
+        .step-number {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background-color: #ddd;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+            color: var(--white);
+            box-shadow: 0 3px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .step.active .step-number {
+            background: linear-gradient(to right, var(--primary-color), var(--accent-color));
+        }
+
+        .step-text {
+            font-size: 0.8rem;
+            text-align: center;
+            color: var(--text-color);
+        }
+
+        .step.active .step-text {
+            color: var(--secondary-color);
+            font-weight: 500;
+        }
+
+        .room-type-card {
+            display: flex;
+            align-items: center;
+            padding: 1rem;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .room-type-card:hover {
+            border-color: var(--primary-color);
+            background-color: #fffaf5;
+        }
+
+        .room-type-card.selected {
+            border-color: var(--primary-color);
+            background-color: #fffaf5;
+            box-shadow: 0 0 0 2px rgba(193, 154, 107, 0.2);
+        }
+
+        .room-type-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(to right, var(--primary-color), var(--accent-color));
+            border-radius: 8px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            margin-right: 1rem;
+        }
+
+        .room-type-info {
+            flex: 1;
+        }
+
+        .room-type-title {
+            font-weight: 600;
+            color: var(--secondary-color);
+        }
+
+        .room-type-desc {
+            font-size: 0.9rem;
+            color: var(--text-color);
+        }
+
+        .id-preview {
+            width: 100%;
+            max-width: 300px;
+            margin-top: 1rem;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 5px;
+            display: none;
+        }
+
+        .id-preview img {
+            width: 100%;
+            border-radius: 5px;
+        }
+
+        .captcha-container {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .captcha-code {
+            font-size: 1.5rem;
+            font-weight: bold;
+            letter-spacing: 3px;
+            padding: 0.5rem 1rem;
+            background: #eee;
+            border-radius: 5px;
+            margin-right: 1rem;
+            user-select: none;
+        }
+
+        .download-section {
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #eee;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .action-buttons button {
+            flex: 1;
+        }
+
+        #confirmBooking {
+            font-size: 1.2rem;
+            padding: 1.2rem;
+        }
+
+        #downloadPDF {
+            background: #2b8a3e;
+            font-size: 1.2rem;
+            padding: 1.2rem;
+        }
+
+        #downloadPDF:hover {
+            background: #2f9e44;
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                flex: 1;
+            }
+
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <div class="logo"><i class="fas fa-hotel"></i> <span id="hotelName">Luxury Stay Hotel</span></div>
+            <div class="header-info">
+                <i class="fas fa-phone"></i> <span id="phoneNumber">+1 (234) 567-8900</span>
+                <div class="language-selector">
+                    <select id="languageSelect">
+                        <option value="en">English</option>
+                        <option value="fr">Français</option>
+                        <option value="es">Español</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div id="message" class="message"></div>
+
+        <div class="step-indicator">
+            <div class="step active">
+                <div class="step-number">1</div>
+                <div class="step-text" id="step1Text">Booking Details</div>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <div class="step-text" id="step2Text">Confirmation</div>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="booking-form">
+                <h2><i class="fas fa-calendar-check"></i> <span id="formTitle">Book Your Stay</span></h2>
+                <form id="bookingForm">
+                    <div class="form-group">
+                        <label for="fullName"><i class="fas fa-user"></i> <span id="fullNameLabel">Full Name</span></label>
+                        <input type="text" id="fullName" name="fullName" required placeholder="Enter your full name">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone"><i class="fas fa-phone"></i> <span id="phoneLabel">Phone Number</span></label>
+                        <input type="tel" id="phone" name="phone" required placeholder="Enter your phone number">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email"><i class="fas fa-envelope"></i> <span id="emailLabel">Email Address</span></label>
+                        <input type="email" id="email" name="email" required placeholder="Enter your email address">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="roomType"><i class="fas fa-bed"></i> <span id="roomTypeLabel">Room Type</span></label>
+                        <div class="room-type-card" data-value="standard">
+                            <div class="room-type-icon">
+                                <i class="fas fa-bed"></i>
+                            </div>
+                            <div class="room-type-info">
+                                <div class="room-type-title" id="standardRoomTitle">Standard Room</div>
+                                <div class="room-type-desc" id="standardRoomDesc">Comfortable and affordable</div>
+                            </div>
+                        </div>
+                        <div class="room-type-card" data-value="deluxe">
+                            <div class="room-type-icon">
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <div class="room-type-info">
+                                <div class="room-type-title" id="deluxeRoomTitle">Deluxe Room</div>
+                                <div class="room-type-desc" id="deluxeRoomDesc">Spacious with premium amenities</div>
+                            </div>
+                        </div>
+                        <div class="room-type-card" data-value="suite">
+                            <div class="room-type-icon">
+                                <i class="fas fa-couch"></i>
+                            </div>
+                            <div class="room-type-info">
+                                <div class="room-type-title" id="suiteRoomTitle">Suite</div>
+                                <div class="room-type-desc" id="suiteRoomDesc">Luxurious living experience</div>
+                            </div>
+                        </div>
+                        <select id="roomType" name="roomType" required style="display: none;">
+                            <option value="">Select Room Type</option>
+                            <option value="standard">Standard Room</option>
+                            <option value="deluxe">Deluxe Room</option>
+                            <option value="suite">Suite</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="checkIn"><i class="fas fa-calendar-alt"></i> <span id="checkInLabel">Check-in Date</span></label>
+                        <input type="date" id="checkIn" name="checkIn" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="checkOut"><i class="fas fa-calendar-alt"></i> <span id="checkOutLabel">Check-out Date</span></label>
+                        <input type="date" id="checkOut" name="checkOut" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="guests"><i class="fas fa-users"></i> <span id="guestsLabel">Number of Guests</span></label>
+                        <select id="guests" name="guests" required>
+                            <option value="1">1 Guest</option>
+                            <option value="2">2 Guests</option>
+                            <option value="3">3 Guests</option>
+                            <option value="4">4 Guests</option>
+                            <option value="5">5+ Guests</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="notes"><i class="fas fa-sticky-note"></i> <span id="notesLabel">Special Requests</span></label>
+                        <textarea id="notes" name="notes" rows="3" placeholder="Any special requirements or preferences..."></textarea>
+                    </div>
+
+                    <div class="verification-section">
+                        <h3><i class="fas fa-shield-alt"></i> <span id="verificationTitle">Verification</span></h3>
+                        
+                        <div class="captcha-container">
+                            <div class="captcha-code" id="captchaText">A3B8</div>
+                            <button type="button" id="refreshCaptcha" class="btn-secondary"><i class="fas fa-redo"></i> <span id="refreshCaptchaText">Refresh</span></button>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="captchaInput" id="captchaLabel">Enter the code above</label>
+                            <input type="text" id="captchaInput" name="captcha" required placeholder="Enter the code shown above">
+                        </div>
+
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="terms" name="terms" required>
+                            <label for="terms" id="termsLabel">I agree to the terms and conditions</label>
+                        </div>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button type="button" id="confirmBooking"><i class="fas fa-paper-plane"></i> <span id="confirmBookingText">Confirm Booking</span></button>
+                        <button type="button" id="downloadPDF"><i class="fas fa-download"></i> <span id="downloadPDFText">Download PDF</span></button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="sidebar">
+                <h2><i class="fas fa-clipboard-list"></i> <span id="summaryTitle">Your Booking Summary</span></h2>
+                <div class="booking-details">
+                    <p><strong id="statusLabel">Status:</strong> <span id="bookingStatus">Not submitted</span></p>
+                    <div id="currentBookingSummary" class="booking-summary">
+                        <p id="summaryPlaceholder">Your booking details will appear here after submission</p>
+                    </div>
+                </div>
+                
+                <div class="security-badge">
+                    <i class="fas fa-lock"></i> <span id="securityText">Secure SSL Encryption • Your data is protected</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p id="copyright">© 2023 Luxury Stay Hotel. All rights reserved.</p>
+            <p id="assistanceText">For assistance, call +1 (234) 567-8900 or email support@luxurystay.com</p>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize the jsPDF library
+        const { jsPDF } = window.jspdf;
+
+        // Language data
+        const translations = {
+            en: {
+                hotelName: "Luxury Stay Hotel",
+                phoneNumber: "+1 (234) 567-8900",
+                step1Text: "Booking Details",
+                step2Text: "Confirmation",
+                formTitle: "Book Your Stay",
+                fullNameLabel: "Full Name",
+                phoneLabel: "Phone Number",
+                emailLabel: "Email Address",
+                roomTypeLabel: "Room Type",
+                standardRoomTitle: "Standard Room",
+                standardRoomDesc: "Comfortable and affordable",
+                deluxeRoomTitle: "Deluxe Room",
+                deluxeRoomDesc: "Spacious with premium amenities",
+                suiteRoomTitle: "Suite",
+                suiteRoomDesc: "Luxurious living experience",
+                checkInLabel: "Check-in Date",
+                checkOutLabel: "Check-out Date",
+                guestsLabel: "Number of Guests",
+                notesLabel: "Special Requests",
+                verificationTitle: "Verification",
+                refreshCaptchaText: "Refresh",
+                captchaLabel: "Enter the code above",
+                termsLabel: "I agree to the terms and conditions",
+                confirmBookingText: "Confirm Booking",
+                downloadPDFText: "Download PDF",
+                summaryTitle: "Your Booking Summary",
+                statusLabel: "Status:",
+                summaryPlaceholder: "Your booking details will appear here after submission",
+                securityText: "Secure SSL Encryption • Your data is protected",
+                copyright: "© 2023 Luxury Stay Hotel. All rights reserved.",
+                assistanceText: "For assistance, call +1 (234) 567-8900 or email support@luxurystay.com",
+                notSubmitted: "Not submitted",
+                confirmed: "Confirmed",
+                bookingId: "Booking ID",
+                name: "Name",
+                checkIn: "Check-in",
+                checkOut: "Check-out",
+                guests: "Guests",
+                specialRequests: "Special Requests",
+                captchaError: "Please enter the correct CAPTCHA code.",
+                dateError: "Check-out date must be after check-in date.",
+                bookingError: "There was an issue submitting your booking. Please try again.",
+                pdfError: "Please complete your booking first.",
+                pdfSuccess: "PDF downloaded successfully!",
+                reservationConfirmation: "Reservation Confirmation",
+                confirmationMessage1: "Your reservation request has been received successfully.",
+                confirmationMessage2: "We will contact you shortly to confirm your booking.",
+                confirmationMessage3: "Please save this confirmation for your records.",
+                confirmationMessage4: "You may contact us at +1 (234) 567-8900 for any inquiries.",
+                confirmationMessage5: "Thank you for your trust in Luxury Stay Hotel.",
+                hotelSlogan: "Luxury Stay Hotel - Where Excellence Meets Comfort"
+            },
+            fr: {
+                hotelName: "Hôtel Luxury Stay",
+                phoneNumber: "+1 (234) 567-8900",
+                step1Text: "Détails de Réservation",
+                step2Text: "Confirmation",
+                formTitle: "Réservez Votre Séjour",
+                fullNameLabel: "Nom Complet",
+                phoneLabel: "Numéro de Téléphone",
+                emailLabel: "Adresse Email",
+                roomTypeLabel: "Type de Chambre",
+                standardRoomTitle: "Chambre Standard",
+                standardRoomDesc: "Confortable et abordable",
+                deluxeRoomTitle: "Chambre Deluxe",
+                deluxeRoomDesc: "Spacieuse avec équipements premium",
+                suiteRoomTitle: "Suite",
+                suiteRoomDesc: "Expérience de vie luxueuse",
+                checkInLabel: "Date d'Arrivée",
+                checkOutLabel: "Date de Départ",
+                guestsLabel: "Nombre d'Invités",
+                notesLabel: "Demandes Spéciales",
+                verificationTitle: "Vérification",
+                refreshCaptchaText: "Actualiser",
+                captchaLabel: "Entrez le code ci-dessus",
+                termsLabel: "J'accepte les conditions générales",
+                confirmBookingText: "Confirmer la Réservation",
+                downloadPDFText: "Télécharger PDF",
+                summaryTitle: "Résumé de Votre Réservation",
+                statusLabel: "Statut:",
+                summaryPlaceholder: "Les détails de votre réservation apparaîtront ici après soumission",
+                securityText: "Chiffrement SSL Sécurisé • Vos données sont protégées",
+                copyright: "© 2023 Hôtel Luxury Stay. Tous droits réservés.",
+                assistanceText: "Pour assistance, appelez le +1 (234) 567-8900 ou écrivez à support@luxurystay.com",
+                notSubmitted: "Non soumis",
+                confirmed: "Confirmé",
+                bookingId: "ID de Réservation",
+                name: "Nom",
+                checkIn: "Arrivée",
+                checkOut: "Départ",
+                guests: "Invités",
+                specialRequests: "Demandes Spéciales",
+                captchaError: "Veuillez entrer le code CAPTCHA correct.",
+                dateError: "La date de départ doit être après la date d'arrivée.",
+                bookingError: "Il y a eu un problème lors de la soumission de votre réservation. Veuillez réessayer.",
+                pdfError: "Veuillez d'abord compléter votre réservation.",
+                pdfSuccess: "PDF téléchargé avec succès!",
+                reservationConfirmation: "Confirmation de Réservation",
+                confirmationMessage1: "Votre demande de réservation a été reçue avec succès.",
+                confirmationMessage2: "Nous vous contacterons sous peu pour confirmer votre réservation.",
+                confirmationMessage3: "Veuillez conserver cette confirmation pour vos dossiers.",
+                confirmationMessage4: "Vous pouvez nous contacter au +1 (234) 567-8900 pour toute demande.",
+                confirmationMessage5: "Merci de votre confiance en Hôtel Luxury Stay.",
+                hotelSlogan: "Hôtel Luxury Stay - Où l'Excellence Rencontre le Confort"
+            },
+            es: {
+                hotelName: "Hotel Luxury Stay",
+                phoneNumber: "+1 (234) 567-8900",
+                step1Text: "Detalles de la Reserva",
+                step2Text: "Confirmación",
+                formTitle: "Reserve Su Estancia",
+                fullNameLabel: "Nombre Completo",
+                phoneLabel: "Número de Teléfono",
+                emailLabel: "Dirección de Correo Electrónico",
+                roomTypeLabel: "Tipo de Habitación",
+                standardRoomTitle: "Habitación Estándar",
+                standardRoomDesc: "Cómoda y asequible",
+                deluxeRoomTitle: "Habitación Deluxe",
+                deluxeRoomDesc: "Espaciosa con comodidades premium",
+                suiteRoomTitle: "Suite",
+                suiteRoomDesc: "Experiencia de lujo",
+                checkInLabel: "Fecha de Entrada",
+                checkOutLabel: "Fecha de Salida",
+                guestsLabel: "Número de Huéspedes",
+                notesLabel: "Solicitudes Especiales",
+                verificationTitle: "Verificación",
+                refreshCaptchaText: "Actualizar",
+                captchaLabel: "Ingrese el código de arriba",
+                termsLabel: "Acepto los términos y condiciones",
+                confirmBookingText: "Confirmar Reserva",
+                downloadPDFText: "Descargar PDF",
+                summaryTitle: "Resumen de Su Reserva",
+                statusLabel: "Estado:",
+                summaryPlaceholder: "Los detalles de su reserva aparecerán aquí después del envío",
+                securityText: "Cifrado SSL Seguro • Sus datos están protegidos",
+                copyright: "© 2023 Hotel Luxury Stay. Todos los derechos reservados.",
+                assistanceText: "Para asistencia, llame al +1 (234) 567-8900 o envíe un correo a support@luxurystay.com",
+                notSubmitted: "No enviado",
+                confirmed: "Confirmado",
+                bookingId: "ID de Reserva",
+                name: "Nombre",
+                checkIn: "Entrada",
+                checkOut: "Salida",
+                guests: "Huéspedes",
+                specialRequests: "Solicitudes Especiales",
+                captchaError: "Por favor, ingrese el código CAPTCHA correcto.",
+                dateError: "La fecha de salida debe ser posterior a la fecha de entrada.",
+                bookingError: "Hubo un problema al enviar su reserva. Por favor, inténtelo de nuevo.",
+                pdfError: "Por favor, complete su reserva primero.",
+                pdfSuccess: "¡PDF descargado exitosamente!",
+                reservationConfirmation: "Confirmación de Reserva",
+                confirmationMessage1: "Su solicitud de reserva ha sido recibida con éxito.",
+                confirmationMessage2: "Nos pondremos en contacto con usted pronto para confirmar su reserva.",
+                confirmationMessage3: "Por favor, guarde esta confirmación para sus registros.",
+                confirmationMessage4: "Puede contactarnos al +1 (234) 567-8900 para cualquier consulta.",
+                confirmationMessage5: "Gracias por su confianza en Hotel Luxury Stay.",
+                hotelSlogan: "Hotel Luxury Stay - Donde la Excelencia se Encuentra con la Comodidad"
+            }
+        };
+
+        // Current language
+        let currentLanguage = 'en';
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set minimum date for check-in to today
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('checkIn').setAttribute('min', today);
+            
+            // Generate initial CAPTCHA
+            generateCaptcha();
+            
+            // Room type selection
+            const roomTypeCards = document.querySelectorAll('.room-type-card');
+            const roomTypeSelect = document.getElementById('roomType');
+            
+            roomTypeCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    roomTypeCards.forEach(c => c.classList.remove('selected'));
+                    this.classList.add('selected');
+                    roomTypeSelect.value = this.getAttribute('data-value');
+                });
+            });
+            
+            // Update check-out min date when check-in changes
+            document.getElementById('checkIn').addEventListener('change', function() {
+                const checkInDate = this.value;
+                document.getElementById('checkOut').setAttribute('min', checkInDate);
+            });
+            
+            // CAPTCHA refresh
+            document.getElementById('refreshCaptcha').addEventListener('click', generateCaptcha);
+            
+            // Language selector
+            document.getElementById('languageSelect').addEventListener('change', function() {
+                currentLanguage = this.value;
+                updateLanguage();
+            });
+            
+            // Confirm Booking button - sends data to email only
+            document.getElementById('confirmBooking').addEventListener('click', function() {
+                // Validate CAPTCHA
+                const captchaInput = document.getElementById('captchaInput').value;
+                const captchaText = document.getElementById('captchaText').textContent;
+                
+                if (captchaInput !== captchaText) {
+                    showMessage(translations[currentLanguage].captchaError, 'error');
+                    generateCaptcha();
+                    return;
+                }
+                
+                // Validate check-out date
+                const checkIn = new Date(document.getElementById('checkIn').value);
+                const checkOut = new Date(document.getElementById('checkOut').value);
+                
+                if (checkOut <= checkIn) {
+                    showMessage(translations[currentLanguage].dateError, 'error');
+                    return;
+                }
+                
+                // If all validations pass, send to email
+                submitFormToEmail();
+            });
+            
+            // Download PDF button - generates PDF only
+            document.getElementById('downloadPDF').addEventListener('click', function() {
+                generatePDF();
+            });
+        });
+        
+        function generateCaptcha() {
+            const characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+            let captcha = '';
+            for (let i = 0; i < 4; i++) {
+                captcha += characters.charAt(Math.floor(Math.random() * characters.length));
+            }
+            document.getElementById('captchaText').textContent = captcha;
+        }
+        
+        function showMessage(text, type) {
+            const messageEl = document.getElementById('message');
+            messageEl.textContent = text;
+            messageEl.className = `message ${type}`;
+            messageEl.style.display = 'block';
+            
+            setTimeout(() => {
+                messageEl.style.display = 'none';
+            }, 5000);
+        }
+        
+        // Function to update language
+        function updateLanguage() {
+            const lang = translations[currentLanguage];
+            
+            // Update all text elements
+            document.getElementById('hotelName').textContent = lang.hotelName;
+            document.getElementById('phoneNumber').textContent = lang.phoneNumber;
+            document.getElementById('step1Text').textContent = lang.step1Text;
+            document.getElementById('step2Text').textContent = lang.step2Text;
+            document.getElementById('formTitle').textContent = lang.formTitle;
+            document.getElementById('fullNameLabel').textContent = lang.fullNameLabel;
+            document.getElementById('phoneLabel').textContent = lang.phoneLabel;
+            document.getElementById('emailLabel').textContent = lang.emailLabel;
+            document.getElementById('roomTypeLabel').textContent = lang.roomTypeLabel;
+            document.getElementById('standardRoomTitle').textContent = lang.standardRoomTitle;
+            document.getElementById('standardRoomDesc').textContent = lang.standardRoomDesc;
+            document.getElementById('deluxeRoomTitle').textContent = lang.deluxeRoomTitle;
+            document.getElementById('deluxeRoomDesc').textContent = lang.deluxeRoomDesc;
+            document.getElementById('suiteRoomTitle').textContent = lang.suiteRoomTitle;
+            document.getElementById('suiteRoomDesc').textContent = lang.suiteRoomDesc;
+            document.getElementById('checkInLabel').textContent = lang.checkInLabel;
+            document.getElementById('checkOutLabel').textContent = lang.checkOutLabel;
+            document.getElementById('guestsLabel').textContent = lang.guestsLabel;
+            document.getElementById('notesLabel').textContent = lang.notesLabel;
+            document.getElementById('verificationTitle').textContent = lang.verificationTitle;
+            document.getElementById('refreshCaptchaText').textContent = lang.refreshCaptchaText;
+            document.getElementById('captchaLabel').textContent = lang.captchaLabel;
+            document.getElementById('termsLabel').textContent = lang.termsLabel;
+            document.getElementById('confirmBookingText').textContent = lang.confirmBookingText;
+            document.getElementById('downloadPDFText').textContent = lang.downloadPDFText;
+            document.getElementById('summaryTitle').textContent = lang.summaryTitle;
+            document.getElementById('statusLabel').textContent = lang.statusLabel;
+            document.getElementById('summaryPlaceholder').textContent = lang.summaryPlaceholder;
+            document.getElementById('securityText').textContent = lang.securityText;
+            document.getElementById('copyright').textContent = lang.copyright;
+            document.getElementById('assistanceText').textContent = lang.assistanceText;
+            
+            // Update placeholders
+            document.getElementById('fullName').placeholder = lang.fullNameLabel;
+            document.getElementById('phone').placeholder = lang.phoneLabel;
+            document.getElementById('email').placeholder = lang.emailLabel;
+            document.getElementById('captchaInput').placeholder = lang.captchaLabel;
+            document.getElementById('notes').placeholder = lang.notesLabel;
+            
+            // Update booking status if needed
+            if (document.getElementById('bookingStatus').textContent === 'Not submitted') {
+                document.getElementById('bookingStatus').textContent = lang.notSubmitted;
+            } else if (document.getElementById('bookingStatus').textContent === 'Confirmed') {
+                document.getElementById('bookingStatus').textContent = lang.confirmed;
+            }
+        }
+        
+        // Function to submit form data to email only
+        function submitFormToEmail() {
+            // Get form values
+            const formData = {
+                fullName: document.getElementById('fullName').value,
+                phone: document.getElementById('phone').value,
+                email: document.getElementById('email').value,
+                roomType: document.getElementById('roomType').value,
+                checkIn: document.getElementById('checkIn').value,
+                checkOut: document.getElementById('checkOut').value,
+                guests: document.getElementById('guests').value,
+                notes: document.getElementById('notes').value,
+                bookingId: 'LS' + Math.floor(100000 + Math.random() * 900000),
+                bookingDate: new Date().toLocaleDateString('en-US', { 
+                    year: 'numeric', 
+                    month: 'long', 
+                    day: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                })
+            };
+            
+            // Update booking summary
+            const lang = translations[currentLanguage];
+            document.getElementById('bookingStatus').textContent = lang.confirmed;
+            document.getElementById('bookingStatus').className = 'status-confirmed';
+            
+            const summaryHTML = `
+                <div class="booking-item">
+                    <p><strong>${lang.bookingId}:</strong> ${formData.bookingId}</p>
+                    <p><strong>${lang.name}:</strong> ${formData.fullName}</p>
+                    <p><strong>${lang.roomTypeLabel}:</strong> ${formData.roomType.charAt(0).toUpperCase() + formData.roomType.slice(1)}</p>
+                    <p><strong>${lang.checkIn}:</strong> ${formatDate(formData.checkIn)}</p>
+                    <p><strong>${lang.checkOut}:</strong> ${formatDate(formData.checkOut)}</p>
+                    <p><strong>${lang.guests}:</strong> ${formData.guests}</p>
+                </div>
+            `;
+            
+            document.getElementById('currentBookingSummary').innerHTML = summaryHTML;
+            
+            // Store form data for PDF generation
+            window.bookingData = formData;
+            
+            // Submit the form to Formspree
+            const form = document.getElementById('bookingForm');
+            const formDataObj = new FormData();
+            
+            // Add form data
+            formDataObj.append('fullName', formData.fullName);
+            formDataObj.append('phone', formData.phone);
+            formDataObj.append('email', formData.email);
+            formDataObj.append('roomType', formData.roomType);
+            formDataObj.append('checkIn', formData.checkIn);
+            formDataObj.append('checkOut', formData.checkOut);
+            formDataObj.append('guests', formData.guests);
+            formDataObj.append('notes', formData.notes);
+            formDataObj.append('bookingId', formData.bookingId);
+            formDataObj.append('bookingDate', formData.bookingDate);
+            
+            fetch('https://formspree.io/f/meqyrlkg', {
+                method: 'POST',
+                body: formDataObj,
+                headers: {
+                    'Accept': 'application/json'
+                }
+            })
+            .then(response => {
+                if (response.ok) {
+                    console.log('Form successfully submitted to Formspree');
+                    // Redirect to thank you page
+                    redirectToThankYou(formData);
+                } else {
+                    console.error('Form submission error');
+                    showMessage(lang.bookingError, 'error');
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                showMessage(lang.bookingError, 'error');
+            });
+        }
+        
+        function formatDate(dateString) {
+            const options = { year: 'numeric', month: 'long', day: 'numeric' };
+            return new Date(dateString).toLocaleDateString('en-US', options);
+        }
+        
+        // Function to generate PDF only
+        function generatePDF() {
+            if (!window.bookingData) {
+                showMessage(translations[currentLanguage].pdfError, 'error');
+                return;
+            }
+            
+            const data = window.bookingData;
+            const lang = translations[currentLanguage];
+            const doc = new jsPDF();
+            
+            // Add decorative border
+            doc.setDrawColor(193, 154, 107);
+            doc.setLineWidth(1);
+            doc.rect(5, 5, 200, 287);
+            
+            // Add hotel logo and title
+            doc.setFontSize(22);
+            doc.setTextColor(193, 154, 107);
+            doc.text(lang.hotelName, 105, 25, { align: 'center' });
+            
+            doc.setFontSize(16);
+            doc.setTextColor(51, 51, 51);
+            doc.text(lang.reservationConfirmation, 105, 35, { align: 'center' });
+            
+            // Add decorative line
+            doc.setDrawColor(193, 154, 107);
+            doc.setLineWidth(0.5);
+            doc.line(40, 42, 170, 42);
+            
+            // Add booking details with better styling
+            doc.setFontSize(12);
+            doc.setTextColor(85, 85, 85);
+            
+            // Left column
+            doc.setFont(undefined, 'bold');
+            doc.text(lang.bookingId + ':', 25, 60);
+            doc.text(lang.name + ':', 25, 70);
+            doc.text(lang.emailLabel + ':', 25, 80);
+            doc.text(lang.phoneLabel + ':', 25, 90);
+            doc.text(lang.roomTypeLabel + ':', 25, 100);
+            doc.text(lang.checkInLabel + ':', 25, 110);
+            doc.text(lang.checkOutLabel + ':', 25, 120);
+            doc.text(lang.guestsLabel + ':', 25, 130);
+            doc.text('Booking Date:', 25, 140);
+            
+            // Right column
+            doc.setFont(undefined, 'normal');
+            doc.text(data.bookingId, 80, 60);
+            doc.text(data.fullName, 80, 70);
+            doc.text(data.email, 80, 80);
+            doc.text(data.phone, 80, 90);
+            doc.text(data.roomType.charAt(0).toUpperCase() + data.roomType.slice(1), 80, 100);
+            doc.text(formatDate(data.checkIn), 80, 110);
+            doc.text(formatDate(data.checkOut), 80, 120);
+            doc.text(data.guests, 80, 130);
+            doc.text(data.bookingDate, 80, 140);
+            
+            if (data.notes) {
+                doc.setFont(undefined, 'bold');
+                doc.text(lang.specialRequests + ':', 25, 155);
+                doc.setFont(undefined, 'normal');
+                
+                // Split notes into multiple lines if too long
+                const splitNotes = doc.splitTextToSize(data.notes, 150);
+                doc.text(splitNotes, 25, 165);
+            }
+            
+            // Add confirmation message with better styling
+            doc.setFontSize(14);
+            doc.setTextColor(193, 154, 107);
+            doc.text(lang.reservationConfirmation, 105, 190, { align: 'center' });
+            
+            doc.setFontSize(11);
+            doc.setTextColor(85, 85, 85);
+            
+            const confirmationMessage = [
+                lang.confirmationMessage1,
+                lang.confirmationMessage2,
+                "",
+                lang.confirmationMessage3,
+                lang.confirmationMessage4,
+                "",
+                lang.confirmationMessage5
+            ];
+            
+            confirmationMessage.forEach((line, index) => {
+                doc.text(line, 105, 200 + (index * 7), { align: 'center' });
+            });
+            
+            // Add decorative element at the bottom
+            doc.setDrawColor(193, 154, 107);
+            doc.setLineWidth(0.5);
+            doc.line(60, 260, 150, 260);
+            
+            doc.setFontSize(10);
+            doc.setTextColor(136, 136, 136);
+            doc.text(lang.hotelSlogan, 105, 270, { align: 'center' });
+            
+            // Save the PDF
+            doc.save('Booking-Confirmation-' + data.bookingId + '.pdf');
+            
+            showMessage(lang.pdfSuccess, 'success');
+        }
+
+        function redirectToThankYou(formData) {
+            // Create a form to pass data to the thank you page
+            const form = document.createElement('form');
+            form.method = 'GET';
+            form.action = 'thank-you-page.html';
+            
+            // Add form data as hidden inputs
+            for (const key in formData) {
+                const input = document.createElement('input');
+                input.type = 'hidden';
+                input.name = key;
+                input.value = formData[key];
+                form.appendChild(input);
+            }
+            
+            // Submit the form to redirect to thank you page with data
+            document.body.appendChild(form);
+            form.submit();
+        }
+    </script>
+</body>
+</html>

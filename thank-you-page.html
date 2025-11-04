@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thank You - Luxury Stay</title>
+    <link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300..700;1,300..700&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #c19a6b;
+            --secondary-color: #333;
+            --accent-color: #8b5a2b;
+            --light-color: #f9f9f9;
+            --dark-color: #222;
+            --text-color: #555;
+            --white: #fff;
+            --black: #000;
+            --box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'El Messiri', sans-serif;
+            color: var(--text-color);
+            background: linear-gradient(135deg, #f9f9f9 0%, #f5f2ed 100%);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Cormorant', serif;
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        header {
+            background: linear-gradient(to right, var(--primary-color), var(--accent-color));
+            color: var(--white);
+            box-shadow: var(--box-shadow);
+            padding: 1rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            color: var(--white);
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            margin-right: 10px;
+        }
+
+        .language-selector {
+            display: flex;
+            align-items: center;
+        }
+
+        .language-selector select {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 4px;
+            padding: 5px 10px;
+            font-size: 0.9rem;
+        }
+
+        .language-selector select option {
+            color: #333;
+        }
+
+        .security-badge {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 3rem;
+            color: var(--text-color);
+            font-size: 0.9rem;
+        }
+
+        .security-badge i {
+            color: var(--primary-color);
+            margin-right: 5px;
+        }
+
+        .step-indicator {
+            display: flex;
+            margin-bottom: 2rem;
+            justify-content: space-between;
+            position: relative;
+            top: 40px;
+        }
+
+        .step-indicator::before {
+            content: '';
+            position: absolute;
+            top: 15px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background-color: #eee;
+            z-index: 1;
+        }
+
+        .step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex: 1;
+            position: relative;
+            z-index: 2;
+        }
+
+        .step-number {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background-color: #ddd;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+            color: var(--white);
+            box-shadow: 0 3px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .step.active .step-number {
+            background: linear-gradient(to right, var(--primary-color), var(--accent-color));
+        }
+
+        .step-text {
+            font-size: 0.8rem;
+            text-align: center;
+            color: var(--text-color);
+        }
+
+        .step.active .step-text {
+            color: var(--secondary-color);
+            font-weight: 500;
+        }
+
+        .thank-you-card {
+            background: var(--white);
+            padding: 3rem;
+            border-radius: 15px;
+            box-shadow: var(--box-shadow);
+            text-align: center;
+            width: 100%;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .icon-success {
+            font-size: 4rem;
+            color: #2b8a3e;
+            margin-bottom: 1.5rem;
+        }
+
+        .booking-details {
+            background: #f9f9f9;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin: 2rem 0;
+            text-align: left;
+        }
+
+        .booking-details p {
+            margin-bottom: 0.8rem;
+        }
+
+        .booking-id {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .next-steps {
+            margin: 2rem 0;
+            text-align: left;
+        }
+
+        .next-steps h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .next-steps ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        .next-steps li {
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .next-steps i {
+            color: var(--primary-color);
+            margin-right: 10px;
+            margin-top: 3px;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+            justify-content: center;
+        }
+
+        button {
+            background: linear-gradient(to right, var(--primary-color), var(--accent-color));
+            color: var(--white);
+            border: none;
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: var(--transition);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            font-family: 'El Messiri', sans-serif;
+
+        }
+
+        button i {
+            margin-right: 8px;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn-secondary {
+            background: var(--secondary-color);
+        }
+
+        .btn-secondary:hover {
+            background: var(--dark-color);
+        }
+
+        .btn-success {
+            background: #2b8a3e;
+        }
+
+        .btn-success:hover {
+            background: #2f9e44;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 2rem;
+            border-top: 1px solid #eee;
+            background-color: var(--white);
+            box-shadow: 0 -5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .contact-info {
+            margin-top: 1.5rem;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .thank-you-card {
+                padding: 2rem;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+            
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo"><i class="fas fa-hotel"></i> <span id="hotelName">Luxury Stay Hotel</span></div>
+            <div class="language-selector">
+                <select id="languageSelect">
+                    <option value="en">English</option>
+                    <option value="fr">Français</option>
+                    <option value="es">Español</option>
+                </select>
+            </div>
+        </div>
+    </header>
+
+    <div class="step-indicator">
+        <div class="step">
+            <div class="step-number">1</div>
+            <div class="step-text" id="step1Text">Booking Details</div>
+        </div>
+        <div class="step active">
+            <div class="step-number">2</div>
+            <div class="step-text" id="step2Text">Confirmation</div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="thank-you-card">
+            <div class="icon-success">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            
+            <h1 id="thankYouTitle">Thank You for Your Reservation!</h1>
+            <p id="thankYouMessage">Your booking request has been received successfully. We will contact you shortly to confirm your reservation.</p>
+            
+            <div class="booking-details">
+                <p><strong id="bookingIdLabel">Booking ID:</strong> <span id="bookingId" class="booking-id">LS123456</span></p>
+                <p><strong id="nameLabel">Name:</strong> <span id="customerName">John Doe</span></p>
+                <p><strong id="emailLabel">Email:</strong> <span id="customerEmail">john@example.com</span></p>
+                <p><strong id="phoneLabel">Phone:</strong> <span id="customerPhone">+1 (234) 567-8900</span></p>
+                <p><strong id="roomTypeLabel">Room Type:</strong> <span id="roomType">Deluxe Room</span></p>
+                <p><strong id="checkInLabel">Check-in:</strong> <span id="checkInDate">January 15, 2023</span></p>
+                <p><strong id="checkOutLabel">Check-out:</strong> <span id="checkOutDate">January 20, 2023</span></p>
+            </div>
+            
+            <div class="next-steps">
+                <h3><i class="fas fa-list-alt"></i> <span id="nextStepsTitle">What Happens Next?</span></h3>
+                <ul>
+                    <li><i class="fas fa-check"></i> <span id="step1">We will review your reservation request</span></li>
+                    <li><i class="fas fa-phone"></i> <span id="step2">Our team will contact you within 24 hours to confirm availability</span></li>
+                    <li><i class="fas fa-envelope"></i> <span id="step3">You will receive a confirmation email with payment details</span></li>
+                    <li><i class="fas fa-calendar-check"></i> <span id="step4">Your reservation will be finalized once payment is received</span></li>
+                </ul>
+            </div>
+            
+            <div class="action-buttons">
+                <button id="downloadPDF" class="btn-success"><i class="fas fa-download"></i> <span id="downloadPDFText">Download PDF Confirmation</span></button>
+                <button class="btn-secondary" onclick="window.location.href='index.html'"><i class="fas fa-home"></i> <span id="backToHomeText">Back to Home</span></button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p id="copyright">© 2023 Luxury Stay Hotel. All rights reserved.</p>
+            <div class="contact-info">
+                <p id="contactText">For assistance, call +1 (234) 567-8900 or email support@luxurystay.com</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize the jsPDF library
+        const { jsPDF } = window.jspdf;
+
+        // Language data
+        const translations = {
+            en: {
+                hotelName: "Luxury Stay Hotel",
+                step1Text: "Booking Details",
+                step2Text: "Confirmation",
+                thankYouTitle: "Thank You for Your Reservation!",
+                thankYouMessage: "Your booking request has been received successfully. We will contact you shortly to confirm your reservation.",
+                bookingIdLabel: "Booking ID:",
+                nameLabel: "Name:",
+                emailLabel: "Email:",
+                phoneLabel: "Phone:",
+                roomTypeLabel: "Room Type:",
+                checkInLabel: "Check-in:",
+                checkOutLabel: "Check-out:",
+                nextStepsTitle: "What Happens Next?",
+                step1: "We will review your reservation request",
+                step2: "Our team will contact you within 24 hours to confirm availability",
+                step3: "You will receive a confirmation email with payment details",
+                step4: "Your reservation will be finalized once payment is received",
+                downloadPDFText: "Download PDF Confirmation",
+                backToHomeText: "Back to Home",
+                copyright: "© 2023 Luxury Stay Hotel. All rights reserved.",
+                contactText: "For assistance, call +1 (234) 567-8900 or email support@luxurystay.com",
+                reservationConfirmation: "Reservation Confirmation",
+                confirmationMessage1: "Your reservation request has been received successfully.",
+                confirmationMessage2: "We will contact you shortly to confirm your booking.",
+                confirmationMessage3: "Please save this confirmation for your records.",
+                confirmationMessage4: "You may contact us at +1 (234) 567-8900 for any inquiries.",
+                confirmationMessage5: "Thank you for your trust in Luxury Stay Hotel.",
+                hotelSlogan: "Luxury Stay Hotel - Where Excellence Meets Comfort"
+            },
+            fr: {
+                hotelName: "Hôtel Luxury Stay",
+                step1Text: "Détails de Réservation",
+                step2Text: "Confirmation",
+                thankYouTitle: "Merci pour Votre Réservation!",
+                thankYouMessage: "Votre demande de réservation a été reçue avec succès. Nous vous contacterons sous peu pour confirmer votre réservation.",
+                bookingIdLabel: "ID de Réservation:",
+                nameLabel: "Nom:",
+                emailLabel: "Email:",
+                phoneLabel: "Téléphone:",
+                roomTypeLabel: "Type de Chambre:",
+                checkInLabel: "Arrivée:",
+                checkOutLabel: "Départ:",
+                nextStepsTitle: "Que se passe-t-il ensuite?",
+                step1: "Nous examinerons votre demande de réservation",
+                step2: "Notre équipe vous contactera dans les 24 heures pour confirmer la disponibilité",
+                step3: "Vous recevrez un email de confirmation avec les détails de paiement",
+                step4: "Votre réservation sera finalisée une fois le paiement reçu",
+                downloadPDFText: "Télécharger la Confirmation PDF",
+                backToHomeText: "Retour à l'Accueil",
+                copyright: "© 2023 Hôtel Luxury Stay. Tous droits réservés.",
+                contactText: "Pour assistance, appelez le +1 (234) 567-8900 ou écrivez à support@luxurystay.com",
+                reservationConfirmation: "Confirmation de Réservation",
+                confirmationMessage1: "Votre demande de réservation a été reçue avec succès.",
+                confirmationMessage2: "Nous vous contacterons sous peu pour confirmer votre réservation.",
+                confirmationMessage3: "Veuillez conserver cette confirmation pour vos dossiers.",
+                confirmationMessage4: "Vous pouvez nous contacter au +1 (234) 567-8900 pour toute demande.",
+                confirmationMessage5: "Merci de votre confiance en Hôtel Luxury Stay.",
+                hotelSlogan: "Hôtel Luxury Stay - Où l'Excellence Rencontre le Confort"
+            },
+            es: {
+                hotelName: "Hotel Luxury Stay",
+                step1Text: "Detalles de la Reserva",
+                step2Text: "Confirmación",
+                thankYouTitle: "¡Gracias por Su Reserva!",
+                thankYouMessage: "Su solicitud de reserva ha sido recibida con éxito. Nos pondremos en contacto con usted pronto para confirmar su reserva.",
+                bookingIdLabel: "ID de Reserva:",
+                nameLabel: "Nombre:",
+                emailLabel: "Correo Electrónico:",
+                phoneLabel: "Teléfono:",
+                roomTypeLabel: "Tipo de Habitación:",
+                checkInLabel: "Entrada:",
+                checkOutLabel: "Salida:",
+                nextStepsTitle: "¿Qué Sucede Después?",
+                step1: "Revisaremos su solicitud de reserva",
+                step2: "Nuestro equipo se pondrá en contacto con usted dentro de 24 horas para confirmar la disponibilidad",
+                step3: "Recibirá un correo de confirmación con los detalles de pago",
+                step4: "Su reserva se finalizará una vez recibido el pago",
+                downloadPDFText: "Descargar Confirmación PDF",
+                backToHomeText: "Volver al Inicio",
+                copyright: "© 2023 Hotel Luxury Stay. Todos los derechos reservados.",
+                contactText: "Para asistencia, llame al +1 (234) 567-8900 o envíe un correo a support@luxurystay.com",
+                reservationConfirmation: "Confirmación de Reserva",
+                confirmationMessage1: "Su solicitud de reserva ha sido recibida con éxito.",
+                confirmationMessage2: "Nos pondremos en contacto con usted pronto para confirmar su reserva.",
+                confirmationMessage3: "Por favor, guarde esta confirmación para sus registros.",
+                confirmationMessage4: "Puede contactarnos al +1 (234) 567-8900 para cualquier consulta.",
+                confirmationMessage5: "Gracias por su confianza en Hotel Luxury Stay.",
+                hotelSlogan: "Hotel Luxury Stay - Donde la Excelencia se Encuentra con la Comodidad"
+            }
+        };
+
+        // Current language
+        let currentLanguage = 'en';
+
+        // Get URL parameters
+        const urlParams = new URLSearchParams(window.location.search);
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            // Language selector
+            document.getElementById('languageSelect').addEventListener('change', function() {
+                currentLanguage = this.value;
+                updateLanguage();
+            });
+            
+            // Populate the thank you page with booking details
+            document.getElementById('bookingId').textContent = urlParams.get('bookingId') || 'LS123456';
+            document.getElementById('customerName').textContent = urlParams.get('fullName') || 'Not provided';
+            document.getElementById('customerEmail').textContent = urlParams.get('email') || 'Not provided';
+            document.getElementById('customerPhone').textContent = urlParams.get('phone') || 'Not provided';
+            document.getElementById('roomType').textContent = formatRoomType(urlParams.get('roomType')) || 'Not specified';
+            document.getElementById('checkInDate').textContent = formatDate(urlParams.get('checkIn')) || 'Not specified';
+            document.getElementById('checkOutDate').textContent = formatDate(urlParams.get('checkOut')) || 'Not specified';
+            
+            // Add event listener for PDF download
+            document.getElementById('downloadPDF').addEventListener('click', generatePDF);
+        });
+        
+        function formatDate(dateString) {
+            if (!dateString) return '';
+            const options = { year: 'numeric', month: 'long', day: 'numeric' };
+            return new Date(dateString).toLocaleDateString('en-US', options);
+        }
+        
+        function formatRoomType(roomType) {
+            if (!roomType) return '';
+            return roomType.charAt(0).toUpperCase() + roomType.slice(1) + ' Room';
+        }
+
+        // Function to update language
+        function updateLanguage() {
+            const lang = translations[currentLanguage];
+            
+            // Update all text elements
+            document.getElementById('hotelName').textContent = lang.hotelName;
+            document.getElementById('step1Text').textContent = lang.step1Text;
+            document.getElementById('step2Text').textContent = lang.step2Text;
+            document.getElementById('thankYouTitle').textContent = lang.thankYouTitle;
+            document.getElementById('thankYouMessage').textContent = lang.thankYouMessage;
+            document.getElementById('bookingIdLabel').textContent = lang.bookingIdLabel;
+            document.getElementById('nameLabel').textContent = lang.nameLabel;
+            document.getElementById('emailLabel').textContent = lang.emailLabel;
+            document.getElementById('phoneLabel').textContent = lang.phoneLabel;
+            document.getElementById('roomTypeLabel').textContent = lang.roomTypeLabel;
+            document.getElementById('checkInLabel').textContent = lang.checkInLabel;
+            document.getElementById('checkOutLabel').textContent = lang.checkOutLabel;
+            document.getElementById('nextStepsTitle').textContent = lang.nextStepsTitle;
+            document.getElementById('step1').textContent = lang.step1;
+            document.getElementById('step2').textContent = lang.step2;
+            document.getElementById('step3').textContent = lang.step3;
+            document.getElementById('step4').textContent = lang.step4;
+            document.getElementById('downloadPDFText').textContent = lang.downloadPDFText;
+            document.getElementById('backToHomeText').textContent = lang.backToHomeText;
+            document.getElementById('copyright').textContent = lang.copyright;
+            document.getElementById('contactText').textContent = lang.contactText;
+        }
+
+        // Function to generate and download PDF
+        function generatePDF() {
+            // Get booking data from URL parameters
+            const bookingData = {
+                bookingId: urlParams.get('bookingId') || 'LS123456',
+                fullName: urlParams.get('fullName') || 'Not provided',
+                email: urlParams.get('email') || 'Not provided',
+                phone: urlParams.get('phone') || 'Not provided',
+                roomType: urlParams.get('roomType') || 'Not specified',
+                checkIn: urlParams.get('checkIn') || 'Not specified',
+                checkOut: urlParams.get('checkOut') || 'Not specified',
+                guests: urlParams.get('guests') || 'Not specified',
+                notes: urlParams.get('notes') || '',
+                bookingDate: new Date().toLocaleDateString('en-US', { 
+                    year: 'numeric', 
+                    month: 'long', 
+                    day: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                })
+            };
+
+            const lang = translations[currentLanguage];
+            const doc = new jsPDF();
+            
+            // Add decorative border
+            doc.setDrawColor(193, 154, 107);
+            doc.setLineWidth(1);
+            doc.rect(5, 5, 200, 287);
+            
+            // Add hotel logo and title
+            doc.setFontSize(22);
+            doc.setTextColor(193, 154, 107);
+            doc.text(lang.hotelName, 105, 25, { align: 'center' });
+            
+            doc.setFontSize(16);
+            doc.setTextColor(51, 51, 51);
+            doc.text(lang.reservationConfirmation, 105, 35, { align: 'center' });
+            
+            // Add decorative line
+            doc.setDrawColor(193, 154, 107);
+            doc.setLineWidth(0.5);
+            doc.line(40, 42, 170, 42);
+            
+            // Add booking details with better styling
+            doc.setFontSize(12);
+            doc.setTextColor(85, 85, 85);
+            
+            // Left column
+            doc.setFont(undefined, 'bold');
+            doc.text(lang.bookingIdLabel, 25, 60);
+            doc.text(lang.nameLabel, 25, 70);
+            doc.text(lang.emailLabel, 25, 80);
+            doc.text(lang.phoneLabel, 25, 90);
+            doc.text(lang.roomTypeLabel, 25, 100);
+            doc.text(lang.checkInLabel, 25, 110);
+            doc.text(lang.checkOutLabel, 25, 120);
+            doc.text('Number of Guests:', 25, 130);
+            doc.text('Booking Date:', 25, 140);
+            
+            // Right column
+            doc.setFont(undefined, 'normal');
+            doc.text(bookingData.bookingId, 80, 60);
+            doc.text(bookingData.fullName, 80, 70);
+            doc.text(bookingData.email, 80, 80);
+            doc.text(bookingData.phone, 80, 90);
+            doc.text(bookingData.roomType.charAt(0).toUpperCase() + bookingData.roomType.slice(1), 80, 100);
+            doc.text(formatDate(bookingData.checkIn), 80, 110);
+            doc.text(formatDate(bookingData.checkOut), 80, 120);
+            doc.text(bookingData.guests, 80, 130);
+            doc.text(bookingData.bookingDate, 80, 140);
+            
+            if (bookingData.notes) {
+                doc.setFont(undefined, 'bold');
+                doc.text('Special Requests:', 25, 155);
+                doc.setFont(undefined, 'normal');
+                
+                // Split notes into multiple lines if too long
+                const splitNotes = doc.splitTextToSize(bookingData.notes, 150);
+                doc.text(splitNotes, 25, 165);
+            }
+            
+            // Add confirmation message with better styling
+            doc.setFontSize(14);
+            doc.setTextColor(193, 154, 107);
+            doc.text(lang.reservationConfirmation, 105, 190, { align: 'center' });
+            
+            doc.setFontSize(11);
+            doc.setTextColor(85, 85, 85);
+            
+            const confirmationMessage = [
+                lang.confirmationMessage1,
+                lang.confirmationMessage2,
+                "",
+                lang.confirmationMessage3,
+                lang.confirmationMessage4,
+                "",
+                lang.confirmationMessage5
+            ];
+            
+            confirmationMessage.forEach((line, index) => {
+                doc.text(line, 105, 200 + (index * 7), { align: 'center' });
+            });
+            
+            // Add decorative element at the bottom
+            doc.setDrawColor(193, 154, 107);
+            doc.setLineWidth(0.5);
+            doc.line(60, 260, 150, 260);
+            
+            doc.setFontSize(10);
+            doc.setTextColor(136, 136, 136);
+            doc.text(lang.hotelSlogan, 105, 270, { align: 'center' });
+            
+            // Save the PDF
+            doc.save(`Booking-Confirmation-${bookingData.bookingId}.pdf`);
+            
+            // Show success message
+            alert('PDF downloaded successfully!');
+        }
+    </script>
+</body>
+</html>
